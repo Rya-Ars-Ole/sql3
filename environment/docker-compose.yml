@@ -1,0 +1,23 @@
+services:
+  postgres:
+    image: postgres:18.6-bookworm
+    container_name: sql-course-lab-03
+    environment:
+      POSTGRES_DB: sql_course
+      POSTGRES_USER: course
+      POSTGRES_PASSWORD: course
+      TZ: Asia/Novosibirsk
+      PGTZ: Asia/Novosibirsk
+    ports:
+      - "5413:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U course -d sql_course"]
+      interval: 3s
+      timeout: 5s
+      retries: 60
+    volumes:
+      - lab03_pgdata:/var/lib/postgresql
+      - ./init:/docker-entrypoint-initdb.d:ro
+
+volumes:
+  lab03_pgdata:

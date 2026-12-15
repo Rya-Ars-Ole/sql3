@@ -1,0 +1,13 @@
+# Виртуальное окружение
+venv/
+env/
+.venv/
+
+# Кэш Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Переменные окружения и секреты
+.env
+config.py

@@ -1,0 +1,56 @@
+digraph G {
+  graph [rankdir=LR, bgcolor="white", nodesep=0.55, ranksep=0.85, pad=0.2];
+  node [shape=plain, fontname="DejaVu Sans"];
+  edge [fontname="DejaVu Sans", fontsize=10, color="#52647a", arrowsize=0.7];
+
+  customer_order [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#2563eb" BGCOLOR="white">
+      <TR><TD BGCOLOR="#2563eb"><FONT COLOR="white"><B>customer_order</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT">PK order_id</TD></TR>
+      <TR><TD ALIGN="LEFT">status, ordered_at</TD></TR>
+    </TABLE>
+  >];
+  order_item [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#2563eb" BGCOLOR="white">
+      <TR><TD BGCOLOR="#2563eb"><FONT COLOR="white"><B>order_item</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT">PK order_id, line_no</TD></TR>
+      <TR><TD ALIGN="LEFT">quantity, unit_price, discount</TD></TR>
+    </TABLE>
+  >];
+  processing_job [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#15805f" BGCOLOR="white">
+      <TR><TD BGCOLOR="#15805f"><FONT COLOR="white"><B>processing_job</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT">PK job_id</TD></TR>
+      <TR><TD ALIGN="LEFT">UQ order_id</TD></TR>
+      <TR><TD ALIGN="LEFT">status, priority, worker</TD></TR>
+    </TABLE>
+  >];
+  payment [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#15805f" BGCOLOR="white">
+      <TR><TD BGCOLOR="#15805f"><FONT COLOR="white"><B>payment</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT">PK payment_id</TD></TR>
+      <TR><TD ALIGN="LEFT">FK order_id</TD></TR>
+      <TR><TD ALIGN="LEFT">amount, status</TD></TR>
+    </TABLE>
+  >];
+  stock [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#2563eb" BGCOLOR="white">
+      <TR><TD BGCOLOR="#2563eb"><FONT COLOR="white"><B>stock</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT">PK product_id, warehouse_id</TD></TR>
+      <TR><TD ALIGN="LEFT">quantity, reserved_quantity</TD></TR>
+    </TABLE>
+  >];
+  reservation [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#15805f" BGCOLOR="white">
+      <TR><TD BGCOLOR="#15805f"><FONT COLOR="white"><B>reservation</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT">PK reservation_id</TD></TR>
+      <TR><TD ALIGN="LEFT">FK product_id, warehouse_id</TD></TR>
+      <TR><TD ALIGN="LEFT">quantity, status, actor</TD></TR>
+    </TABLE>
+  >];
+
+  customer_order -> order_item [dir=both, arrowtail=tee, arrowhead=crow, label="  1 : N"];
+  customer_order -> processing_job [dir=both, arrowtail=tee, arrowhead=teetee, label="  1 : 0..1"];
+  customer_order -> payment [dir=both, arrowtail=tee, arrowhead=crow, label="  1 : N"];
+  stock -> reservation [dir=both, arrowtail=tee, arrowhead=crow, label="  1 : N"];
+}

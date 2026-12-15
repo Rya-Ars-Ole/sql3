@@ -1,0 +1,103 @@
+@page {
+  size: A4;
+  margin: 15mm 17mm 17mm;
+}
+
+:root { color-scheme: light; }
+
+body {
+  max-width: none;
+  margin: 0;
+  color: #172033;
+  font-family: "DejaVu Sans", "Liberation Sans", sans-serif;
+  font-size: 10.2pt;
+  line-height: 1.4;
+}
+
+h1, h2, h3 {
+  color: #183153;
+  break-after: avoid;
+}
+
+h1 {
+  margin: 0 0 8mm;
+  font-size: 22pt;
+  line-height: 1.15;
+}
+
+h2 {
+  margin: 7mm 0 3mm;
+  padding-bottom: 1.2mm;
+  border-bottom: 1px solid #b8c6d9;
+  font-size: 15.5pt;
+}
+
+h3 {
+  margin: 5mm 0 2mm;
+  font-size: 12.5pt;
+}
+
+p, ul, ol, pre, table { margin-top: 0; margin-bottom: 3mm; }
+li { margin-bottom: 1mm; }
+
+code {
+  color: #8b2f5b;
+  font-family: "DejaVu Sans Mono", "Liberation Mono", monospace;
+  font-size: 0.9em;
+}
+
+pre {
+  padding: 3mm 4mm;
+  border: 1px solid #d5deea;
+  border-radius: 2mm;
+  background: #f5f7fa;
+  break-inside: avoid;
+  white-space: pre-wrap;
+}
+
+pre code { color: #172033; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 9.5pt;
+  break-inside: avoid;
+}
+
+th, td {
+  padding: 2mm 2.5mm;
+  border: 1px solid #cbd6e4;
+  vertical-align: top;
+}
+
+th {
+  background: #eaf1ff;
+  color: #183153;
+  text-align: left;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  margin: 3mm auto 4mm;
+  object-fit: contain;
+  break-inside: avoid;
+}
+
+img[alt="Основная схема магазина техники"] {
+  width: 100%;
+  max-height: 205mm;
+}
+
+img[alt="Отношения конкурентных сценариев"] {
+  width: 72%;
+  max-height: 175mm;
+}
+
+h1 + h2 { break-before: auto; }
+h1#часть-1-планы-и-производительность,
+h1#часть-2-конкурентная-операция-по-выбору {
+  break-before: page;
+}
+
+a { color: #245b9f; text-decoration: none; }
